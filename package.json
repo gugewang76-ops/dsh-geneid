@@ -1,0 +1,78 @@
+{
+  "name": "dsh-geneid",
+  "version": "0.2.1",
+  "author": "gugewang76-ops",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugewang76-ops/dsh-geneid.git"
+  },
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "基因身份证 · GeneID｜离线核对人鼠基因符号、旧名和数据库编号，在关系图中核查同源候选，导出身份卡与 Excel 报告。",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "geneid",
+    "基因身份证"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./assets/icon.svg",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-react",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "assets/icon.svg",
+    "assets/icon.png",
+    "docs/overview.jpg",
+    "docs/relationships.jpg",
+    "docs/card.jpg",
+    "docs/paste.jpg",
+    "screenshots.json",
+    "README.en.md",
+    "skills",
+    "lib",
+    "locale",
+    "data",
+    "THIRD_PARTY.md",
+    "CHANGELOG.md",
+    "PRIVACY.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "saxes": "6.0.0",
+    "@resvg/resvg-js": "2.6.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "prettier": "3.6.2"
+  }
+}

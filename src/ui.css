@@ -1,0 +1,1722 @@
+.geneid {
+  --gi-text: #163257;
+  --gi-sub: #496488;
+  --gi-mute: #5e789a;
+  --gi-line: #dbe7f7;
+  --gi-paper: #fff;
+  --gi-bg: #edf5ff;
+  --gi-faint: #f6faff;
+  --gi-soft: #e7f2ff;
+  --gi-main: #1d61ce;
+  --gi-hover: #174cad;
+  --gi-blue: #255cae;
+  --gi-bluelight: #e8f3ff;
+  --gi-green: #1e5bac;
+  --gi-mint: #e4f2ff;
+  --gi-orange: #8e500c;
+  --gi-gold: #fff1d8;
+  --gi-red: #ab2f4e;
+  --gi-pink: #ffeaf0;
+  --gi-radius: 19px;
+  --gi-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Microsoft YaHei', monospace;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  container: gi / inline-size;
+  background:
+    radial-gradient(ellipse 70% 460px at 88% -5%, #dcecff, transparent),
+    linear-gradient(145deg, #e8f3ff, #f5f9ff 58%, #eef6ff);
+  color: var(--gi-text);
+  color-scheme: light;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei UI',
+    'Microsoft YaHei',
+    Arial,
+    sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.geneid *,
+.geneid *:before,
+.geneid *:after {
+  box-sizing: border-box;
+}
+.geneid :where(p, h1, h2, h3, dl, dt, dd, ul, li, fieldset, legend, button, input, select, textarea) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.geneid :where(button, input, select, textarea, fieldset) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  min-width: 0;
+  letter-spacing: inherit;
+}
+.geneid :where(button, select) {
+  cursor: pointer;
+}
+.geneid button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  font-weight: 550;
+  line-height: 1.35;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.geneid :where(button, select):disabled {
+  cursor: default;
+  opacity: 0.46;
+}
+.geneid :where(select, input, button, textarea, a):focus-visible {
+  outline: 3px solid #75b5ff;
+  outline-offset: 2px;
+}
+.geneid svg {
+  flex: none;
+  display: block;
+}
+.geneid a,
+.geneid .gi-link {
+  color: var(--gi-main);
+  text-decoration: none;
+}
+.geneid a:hover,
+.geneid .gi-link:hover:enabled {
+  color: var(--gi-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.geneid main {
+  display: block;
+  width: 100%;
+  max-width: 1380px;
+  margin: auto;
+  padding: 23px clamp(16px, 2.6cqw, 36px) 19px;
+}
+.geneid h1 {
+  font-size: 23px;
+  line-height: 1.35;
+  font-weight: 720;
+  letter-spacing: 0.5px;
+}
+.geneid h2 {
+  font-size: 17px;
+  font-weight: 680;
+  line-height: 1.45;
+}
+.geneid h3 {
+  font-size: 15px;
+  font-weight: 660;
+}
+.geneid
+  :is(header, .gi-title, .gi-actions, .gi-brand, .gi-toolbar, .gi-pagination, .gi-end, .gi-textbox > div) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.geneid :is(header, .gi-toolbar, .gi-end, .gi-textbox > div) {
+  justify-content: space-between;
+}
+.geneid .gi-heading {
+  margin: 0 0 21px;
+}
+.geneid .gi-brand {
+  gap: 11px;
+}
+.geneid .gi-brand img {
+  width: 46px;
+  height: 46px;
+  display: block;
+  filter: drop-shadow(0 4px 8px #2472ef27);
+}
+.geneid .gi-brand > span {
+  color: #4b79b2;
+  font-size: 16px;
+  font-weight: 570;
+  letter-spacing: 0.2px;
+}
+.geneid .gi-actions button,
+.geneid .gi-export {
+  padding: 8px 13px;
+  border: 1px solid var(--gi-line);
+  background: var(--gi-paper);
+  color: var(--gi-text);
+  font-size: 13px;
+  min-height: 36px;
+}
+.geneid .gi-icon {
+  height: 36px;
+  width: 36px;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+.geneid .gi-actions button:hover:enabled,
+.geneid .gi-icon:hover:enabled {
+  background: var(--gi-soft);
+  color: var(--gi-main);
+}
+.geneid .gi-export {
+  color: var(--gi-main);
+  border-color: color-mix(in srgb, var(--gi-main) 35%, var(--gi-paper));
+  font-weight: 650;
+}
+.geneid .gi-export:enabled:hover {
+  background: var(--gi-soft);
+}
+.geneid .gi-layout {
+  display: grid;
+  grid-template-columns: clamp(278px, 27cqw, 344px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.geneid .gi-card {
+  background: var(--gi-paper);
+  border: 1px solid var(--gi-line);
+  border-radius: var(--gi-radius);
+  box-shadow:
+    0 12px 35px #33629c0a,
+    0 2px 6px #4177c00b,
+    inset 0 1px 0 #fff;
+}
+.geneid .gi-source {
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.geneid .gi-source header {
+  min-height: 31px;
+}
+.geneid .gi-link {
+  font-size: 13px;
+  font-weight: 540;
+  gap: 5px;
+}
+.geneid .gi-toggle {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--gi-bg);
+}
+.geneid .gi-toggle button {
+  flex: 1;
+  min-height: 33px;
+  font-size: 13px;
+  color: var(--gi-sub);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.geneid .gi-toggle button[aria-pressed='true'] {
+  background: var(--gi-paper);
+  color: var(--gi-main);
+  font-weight: 660;
+  box-shadow: 0 1px 4px #3958691c;
+  border-color: var(--gi-line);
+}
+.geneid .gi-toggle button[aria-pressed='false']:hover {
+  color: var(--gi-main);
+}
+.geneid .gi-textbox,
+.geneid .gi-find,
+.geneid .gi-field select {
+  border: 1px solid var(--gi-line);
+  border-radius: 10px;
+  background: var(--gi-paper);
+}
+.geneid .gi-textbox:focus-within,
+.geneid .gi-find:focus-within {
+  border-color: var(--gi-main);
+  box-shadow: 0 0 0 3px var(--gi-soft);
+}
+.geneid .gi-textbox textarea {
+  display: block;
+  background: linear-gradient(#f9fcff, white);
+  border-radius: 10px 10px 0 0;
+  width: 100%;
+  font: 14px/1.58 var(--gi-mono);
+  min-height: 132px;
+  height: 184px;
+  padding: 12px 13px;
+  resize: vertical;
+  outline: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.geneid .gi-textbox > div {
+  padding: 8px 12px;
+  color: var(--gi-sub);
+  font-size: 12px;
+  border-top: 1px solid var(--gi-line);
+}
+.geneid .gi-field,
+.geneid legend {
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.5;
+}
+.geneid .gi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.geneid .gi-field select {
+  height: 40px;
+  padding: 0 10px;
+  color: var(--gi-text);
+  font-weight: 470;
+  font-size: 14px;
+  width: 100%;
+}
+.geneid fieldset {
+  display: block;
+  min-inline-size: 0;
+}
+.geneid legend {
+  padding-bottom: 7px;
+}
+.geneid .gi-primary {
+  background: linear-gradient(105deg, #3287fa, #2363e2);
+  box-shadow: 0 5px 12px #2472eb29;
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 12px;
+  min-height: 45px;
+}
+.geneid .gi-primary:enabled:hover {
+  background: linear-gradient(105deg, #226ee9, #1952c6);
+}
+.geneid .gi-offline {
+  padding: 17px 14px 10px;
+  font-size: 12.5px;
+  color: var(--gi-sub);
+}
+.geneid .gi-offline > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gi-main);
+}
+.geneid .gi-offline p {
+  margin: 5px 0 8px;
+}
+.geneid .gi-offline .gi-link {
+  font-size: 12px;
+  color: var(--gi-sub);
+}
+.geneid .gi-error,
+.geneid .gi-notice {
+  color: var(--gi-red);
+  background: var(--gi-pink);
+  padding: 12px;
+  font-size: 13px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.geneid .gi-notice {
+  color: var(--gi-green);
+  background: var(--gi-mint);
+}
+.geneid .gi-file {
+  padding: 25px 10px;
+  gap: 9px;
+  flex-direction: column;
+  min-height: 139px;
+  border: 1px dashed color-mix(in srgb, var(--gi-main) 50%, var(--gi-line));
+  background: var(--gi-faint);
+  color: var(--gi-main);
+}
+.geneid .gi-file:hover,
+.geneid .gi-file.gi-drag {
+  background: var(--gi-soft);
+  border-color: var(--gi-main);
+}
+.geneid .gi-file b {
+  font-size: 14px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.geneid .gi-file span,
+.geneid .gi-hint {
+  font-weight: 430;
+  font-size: 12.5px;
+  color: var(--gi-sub);
+}
+.geneid .gi-results {
+  container: gi-results / inline-size;
+  padding: 18px 21px;
+  min-height: 525px;
+}
+.geneid .gi-demo,
+.geneid .gi-species {
+  font-weight: 600;
+  font-size: 12px;
+  border-radius: 6px;
+  color: var(--gi-blue);
+  background: var(--gi-bluelight);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.geneid .gi-unique {
+  --gi-accent: var(--gi-green);
+  --gi-wash: var(--gi-mint);
+}
+.geneid .gi-ambiguous {
+  --gi-accent: var(--gi-orange);
+  --gi-wash: var(--gi-gold);
+}
+.geneid .gi-unmatched {
+  --gi-accent: var(--gi-sub);
+  --gi-wash: var(--gi-bg);
+}
+.geneid .gi-blocked {
+  --gi-accent: var(--gi-red);
+  --gi-wash: var(--gi-pink);
+}
+.geneid .gi-toolbar {
+  margin: 17px 0 12px;
+  color: var(--gi-sub);
+  font-size: 12.5px;
+}
+.geneid .gi-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  width: min(300px, 72%);
+  color: var(--gi-mute);
+}
+.geneid .gi-find input {
+  height: 34px;
+  width: 100%;
+  font-size: 13px;
+  outline: none;
+  color: var(--gi-text);
+}
+.geneid .gi-find input::placeholder,
+.geneid textarea::placeholder {
+  color: var(--gi-mute);
+  opacity: 1;
+}
+.geneid .gi-lines {
+  display: block;
+  list-style: none;
+}
+.geneid .gi-lines li {
+  border-bottom: 1px solid var(--gi-line);
+  display: block;
+}
+.geneid .gi-gridrow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1.15fr) minmax(76px, 0.86fr) minmax(0, 1.25fr) minmax(0, 1.2fr) 18px;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  text-align: left;
+  min-height: 55px;
+  border-radius: 0;
+  padding: 9px 10px;
+  font-size: 13.5px;
+  font-weight: 460;
+}
+.geneid .gi-gridrow > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.geneid .gi-columns {
+  min-height: 35px;
+  border-radius: 7px;
+  padding-block: 7px;
+  color: var(--gi-sub);
+  font-size: 12px;
+  font-weight: 570;
+  background: var(--gi-bg);
+}
+.geneid button.gi-gridrow:hover {
+  background: var(--gi-faint);
+}
+.geneid .gi-active > button.gi-gridrow,
+.geneid .gi-active > button.gi-gridrow:hover {
+  background: color-mix(in srgb, var(--gi-soft) 70%, var(--gi-paper));
+}
+.geneid .gi-gridrow > svg,
+.geneid .gi-number {
+  color: var(--gi-mute);
+}
+.geneid .gi-inputvalue {
+  color: #173f79;
+  font-family: var(--gi-mono);
+  font-size: 13.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.geneid .gi-match {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.4;
+}
+.geneid .gi-match b {
+  color: #1b4e98;
+  font-size: 14px;
+  font-weight: 680;
+}
+.geneid .gi-match small,
+.geneid .gi-candidates {
+  font-size: 11.5px;
+  color: var(--gi-sub);
+}
+.geneid .gi-candidates {
+  font-size: 13px;
+  color: var(--gi-orange);
+}
+.geneid .gi-chip {
+  display: inline-block;
+  white-space: normal;
+  background: var(--gi-wash);
+  color: var(--gi-accent);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 570;
+  line-height: 1.28;
+}
+.geneid .gi-detail {
+  padding: 5px 13px 13px;
+  background: color-mix(in srgb, var(--gi-soft) 70%, var(--gi-paper));
+  overflow-wrap: anywhere;
+}
+.geneid .gi-notices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 12.5px;
+  color: var(--gi-sub);
+  margin: 0 0 6px;
+}
+.geneid .gi-notices strong:only-child {
+  display: none;
+}
+.geneid .gi-notices:has(strong:only-child) {
+  margin: 0;
+}
+.geneid .gi-identity {
+  background: var(--gi-paper);
+  border-radius: 11px;
+  border: 1px solid var(--gi-line);
+  padding: 14px 15px 12px;
+}
+.geneid .gi-identity + .gi-identity {
+  margin-top: 9px;
+}
+.geneid .gi-identity header {
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.geneid .gi-identity b {
+  font-weight: 690;
+}
+.geneid .gi-identity header b {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.geneid .gi-identity a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.geneid .gi-identity header a {
+  margin-left: auto;
+}
+.geneid .gi-species {
+  padding: 2px 7px;
+  color: var(--gi-main);
+  background: var(--gi-soft);
+}
+.geneid .gi-name {
+  font-size: 12.5px;
+  color: var(--gi-sub);
+  margin: 4px 0 11px;
+}
+.geneid .gi-identity dl {
+  display: grid;
+  grid-template-columns: 1.1fr 0.85fr 1.35fr 0.8fr;
+  gap: 10px;
+}
+.geneid .gi-identity dt {
+  font-size: 11.5px;
+  color: var(--gi-mute);
+  margin-bottom: 2px;
+}
+.geneid .gi-identity dd {
+  font: 13px/1.4 var(--gi-mono);
+}
+.geneid .gi-homologs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gi-line);
+  font-size: 12px;
+  color: var(--gi-sub);
+}
+.geneid .gi-homologs b {
+  color: var(--gi-text);
+  margin-right: 3px;
+}
+.geneid .gi-homologs em {
+  font-style: normal;
+}
+.geneid .gi-pagination {
+  justify-content: center;
+  font-size: 13px;
+  color: var(--gi-sub);
+  margin-top: 8px;
+}
+.geneid .gi-footer-text {
+  font-size: 12px;
+  color: var(--gi-sub);
+}
+.geneid .gi-end {
+  font-size: 12px;
+  color: var(--gi-mute);
+  margin: 18px 3px 0;
+}
+.geneid .gi-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: 380px;
+  color: var(--gi-sub);
+  gap: 10px;
+}
+.geneid .gi-empty p {
+  font-size: 13px;
+  max-width: 290px;
+}
+.geneid .gi-empty h3 {
+  font-size: 17px;
+  color: var(--gi-text);
+}
+.geneid .gi-empty-icon {
+  border-radius: 18px;
+  padding: 17px;
+  background: var(--gi-soft);
+  color: var(--gi-main);
+  margin-bottom: 5px;
+}
+.geneid .gi-spin {
+  width: 30px;
+  height: 30px;
+  border-radius: 100%;
+  border: 3px solid var(--gi-line);
+  border-right-color: var(--gi-main);
+  animation: geneid-spin 0.8s linear infinite;
+}
+@keyframes geneid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.geneid .gi-none {
+  text-align: center;
+  padding: 35px 5px;
+  color: var(--gi-sub);
+}
+.geneid dialog {
+  max-height: 85vh;
+  color: var(--gi-text);
+  padding: 0;
+  background: var(--gi-paper);
+  border: 1px solid var(--gi-line);
+  border-radius: 18px;
+  width: min(92vw, 590px);
+}
+.geneid dialog::backdrop {
+  background: #102d4273;
+}
+.geneid .gi-help {
+  padding: 20px 24px;
+  line-height: 1.7;
+}
+.geneid .gi-help h3 {
+  margin: 17px 0 6px;
+}
+.geneid .gi-help :is(p, ul) {
+  font-size: 13.5px;
+  color: var(--gi-sub);
+  margin: 7px 0;
+}
+.geneid .gi-help ul {
+  padding-left: 19px;
+}
+.geneid .gi-help small {
+  color: var(--gi-mute);
+}
+
+.geneid .gi-safe {
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 590;
+  color: var(--gi-main);
+  margin-right: 7px;
+}
+.geneid .gi-viz {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(20px, 3.9cqw, 42px);
+  margin-top: 17px;
+  align-items: center;
+  padding: 15px clamp(9px, 1.9cqw, 22px);
+  border: 1px solid #dceafb;
+  background: linear-gradient(105deg, #f7fbff, #f1f7ff);
+  border-radius: 15px;
+}
+.geneid .gi-breakdown {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1.4cqw, 17px);
+  min-width: 0;
+}
+.geneid .gi-ring {
+  flex: 0 0 clamp(98px, 17cqw, 148px);
+  min-width: 0;
+}
+.geneid .gi-ring > svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.geneid .gi-ring circle {
+  transition:
+    stroke-width 0.16s ease,
+    opacity 0.16s ease;
+}
+.geneid .gi-slices,
+.geneid .gi-links {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+.geneid :is(.gi-slices, .gi-links) button {
+  display: grid;
+  grid-template-columns: 9px 1fr auto 44px;
+  gap: 8px;
+  text-align: left;
+  align-items: center;
+  color: var(--gi-sub);
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.geneid .gi-slices i {
+  height: 9px;
+  width: 9px;
+  border-radius: 3px;
+}
+.geneid :is(.gi-slices, .gi-links) b {
+  color: var(--gi-text);
+  font-size: 14px;
+  font-weight: 680;
+  text-align: right;
+}
+.geneid .gi-slices small {
+  font-size: 11.5px;
+  text-align: right;
+  color: var(--gi-mute);
+}
+.geneid .gi-links {
+  border-left: 1px solid #d6e5f9;
+  padding: 5px 0 5px clamp(12px, 2.4cqw, 30px);
+}
+.geneid .gi-links > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0 8px 4px;
+  flex-wrap: wrap;
+}
+.geneid .gi-links strong {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.geneid .gi-links > div span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--gi-sub);
+}
+.geneid .gi-links button {
+  grid-template-columns: 54px 1fr auto;
+  gap: 9px;
+}
+.geneid .gi-links button > b {
+  min-width: 20px;
+}
+.geneid .gi-links i {
+  height: 8px;
+  display: block;
+  background: #deebfc;
+  border-radius: 6px;
+}
+.geneid .gi-links i > i {
+  transition: width 0.22s;
+}
+.geneid :is(.gi-slices, .gi-links) :is(button:enabled:hover, button.gi-over) {
+  background: #fff;
+  box-shadow: 0 2px 5px #2476e80c;
+}
+.geneid :is(.gi-slices, .gi-links) button[aria-pressed='true'] {
+  background: #fff;
+  border-color: #9fc4fb;
+  color: var(--gi-main);
+  box-shadow: 0 2px 7px #3376e61a;
+}
+.geneid
+  :is(
+    .gi-flags,
+    .gi-switches,
+    .gi-chart-save,
+    .gi-filter-status,
+    .gi-modes,
+    .gi-map-control,
+    .gi-graph-top,
+    .gi-graph-top > div,
+    .gi-profile header > div,
+    .gi-jump
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.geneid .gi-flags {
+  margin: 13px 0 0;
+  justify-content: space-between;
+}
+.geneid .gi-switches button {
+  border: 1px solid var(--gi-line);
+  border-radius: 30px;
+  font-size: 12px;
+  min-height: 30px;
+  padding: 5px 11px;
+  color: var(--gi-sub);
+}
+.geneid .gi-switches button[aria-pressed='true'],
+.geneid .gi-switches button:hover {
+  background: #eaf3ff;
+  border-color: #b8d5ff;
+  color: var(--gi-main);
+}
+.geneid .gi-chart-save {
+  gap: 3px;
+}
+.geneid .gi-chart-save button {
+  color: var(--gi-sub);
+  padding: 5px 7px;
+  font-size: 12px;
+  gap: 4px;
+}
+.geneid .gi-chart-save button:hover {
+  background: var(--gi-soft);
+  color: var(--gi-main);
+}
+.geneid .gi-chart-save small {
+  color: var(--gi-red);
+  font-size: 12px;
+}
+.geneid .gi-toolbar {
+  border-top: 1px solid var(--gi-line);
+  padding-top: 17px;
+  margin: 17px 0 0;
+  flex-wrap: wrap;
+  scroll-margin-block: 18px;
+}
+.geneid .gi-modes {
+  gap: 5px;
+}
+.geneid .gi-modes button {
+  font-size: 13.5px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-weight: 560;
+}
+.geneid .gi-modes button:hover {
+  color: var(--gi-main);
+  background: var(--gi-faint);
+}
+.geneid .gi-modes button[aria-pressed='true'] {
+  color: var(--gi-main);
+  background: var(--gi-soft);
+  font-weight: 670;
+}
+.geneid .gi-find {
+  width: min(41%, 304px);
+}
+.geneid .gi-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.geneid .gi-find .gi-icon {
+  width: 24px;
+  height: 24px;
+}
+.geneid .gi-filter-status {
+  margin: 10px 2px 9px;
+  justify-content: space-between;
+  color: var(--gi-mute);
+  font-size: 12px;
+  gap: 4px;
+}
+.geneid .gi-filter-status > .gi-link {
+  font-size: 12px;
+}
+.geneid .gi-footer-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 15px 0 1px;
+  line-height: 1.7;
+}
+.geneid .gi-notices {
+  align-items: center;
+}
+.geneid .gi-notices .gi-link {
+  font-size: 12px;
+}
+.geneid .gi-notices strong {
+  font-size: 12px;
+}
+.geneid .gi-map-control {
+  padding: 9px 10px;
+  background: var(--gi-faint);
+  border: 1px solid var(--gi-line);
+  border-radius: 12px;
+}
+.geneid .gi-map-control :is(button, select, input) {
+  height: 34px;
+  border: 1px solid var(--gi-line);
+  border-radius: 8px;
+  background: white;
+}
+.geneid .gi-map-control select {
+  flex: 1;
+  max-width: 100%;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--gi-text);
+  font-weight: 570;
+  min-width: 128px;
+}
+.geneid .gi-map-control > span,
+.geneid .gi-jump {
+  color: var(--gi-sub);
+  font-size: 12px;
+  padding-inline: 5px;
+}
+.geneid .gi-jump input {
+  width: 78px;
+  padding-inline: 5px;
+}
+.geneid .gi-graph-top {
+  margin: 12px 0 8px;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--gi-sub);
+}
+.geneid .gi-graph-top .gi-link {
+  font-size: 12.5px;
+}
+.geneid .gi-map-scroll {
+  width: 100%;
+  max-height: 552px;
+  overflow: auto;
+  border-radius: 13px;
+  border: 1px solid var(--gi-line);
+  background: #f6faff;
+}
+.geneid .gi-map {
+  width: 100%;
+  height: auto;
+}
+.geneid .gi-map-scroll.gi-zoom svg {
+  min-width: 860px;
+  width: 135%;
+}
+.geneid .gi-map g[role='button'] rect {
+  transition:
+    fill 0.16s,
+    stroke 0.15s;
+}
+.geneid .gi-map g[role='button']:hover rect:first-of-type,
+.geneid .gi-map g[role='button']:focus-visible rect:first-of-type {
+  stroke: #3676ed;
+  stroke-width: 2;
+  fill: #edf6ff;
+}
+.geneid .gi-map g[role='button']:focus-visible {
+  outline: none;
+}
+.geneid .gi-profile {
+  padding: 16px 17px;
+  margin-top: 12px;
+  border: 1px solid var(--gi-line);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+.geneid .gi-profile header > div {
+  width: 100%;
+  gap: 6px 12px;
+}
+.geneid .gi-profile h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.geneid .gi-profile header small {
+  background: var(--gi-soft);
+  color: var(--gi-main);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.geneid .gi-profile header a {
+  margin-left: auto;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.geneid .gi-profile p {
+  color: var(--gi-sub);
+  font-size: 13px;
+  margin: 5px 0 11px;
+}
+.geneid .gi-profile dl {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr 0.95fr 1.15fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-block: 1px solid var(--gi-line);
+}
+.geneid .gi-profile dt {
+  font-size: 12px;
+  color: var(--gi-sub);
+  margin-bottom: 3px;
+}
+.geneid .gi-profile dd {
+  font: 13px/1.52 var(--gi-mono);
+}
+.geneid .gi-profile small {
+  font-size: 12px;
+  display: block;
+  color: var(--gi-mute);
+}
+.geneid .gi-profile > small {
+  padding-top: 11px;
+}
+.geneid .gi-no-map {
+  padding: 22px 18px;
+  display: flex;
+  gap: 12px;
+  color: var(--gi-sub);
+  background: var(--gi-faint);
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.geneid .gi-no-map p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+@container gi (max-width:1040px) {
+  .geneid main {
+    padding: 17px;
+  }
+  .geneid .gi-layout {
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .geneid .gi-source {
+    padding: 15px;
+    gap: 14px;
+  }
+  .geneid .gi-results {
+    padding: 15px;
+  }
+  .geneid .gi-heading {
+    margin-bottom: 15px;
+  }
+}
+@container gi (max-width:800px) {
+  .geneid main {
+    padding: 12px;
+  }
+  .geneid .gi-layout {
+    grid-template-columns: 100%;
+    gap: 14px;
+  }
+  .geneid .gi-aside {
+    display: contents;
+  }
+  .geneid .gi-offline {
+    order: 3;
+    padding: 6px 8px;
+  }
+  .geneid .gi-end {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .geneid .gi-textbox textarea {
+    height: 127px;
+    min-height: 100px;
+  }
+  .geneid .gi-empty {
+    min-height: 200px;
+  }
+  .geneid .gi-results {
+    min-height: 0;
+  }
+}
+@container gi (min-width:540px) and (max-width:800px) {
+  .geneid .gi-source {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .geneid
+    .gi-source
+    > :where(
+      header,
+      .gi-toggle,
+      .gi-textbox,
+      .gi-primary,
+      .gi-file,
+      .gi-file-options,
+      .gi-column-hint,
+      .gi-paste-action,
+      .gi-paste-detected,
+      .gi-hint,
+      .gi-error,
+      .gi-notice,
+      .gi-split
+    ) {
+    grid-column: 1/-1;
+  }
+}
+@container gi (max-width:520px) {
+  .geneid .gi-brand > span {
+    display: none;
+  }
+  .geneid .gi-brand {
+    gap: 7px;
+  }
+  .geneid .gi-brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .geneid h1 {
+    font-size: 19px;
+  }
+  .geneid .gi-actions {
+    gap: 5px;
+  }
+  .geneid .gi-actions button {
+    padding: 6px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .geneid .gi-actions button:first-child svg {
+    display: none;
+  }
+  .geneid .gi-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .geneid .gi-results,
+  .geneid .gi-source {
+    padding: 12px;
+  }
+  .geneid .gi-heading {
+    flex-wrap: wrap;
+  }
+  .geneid .gi-results header {
+    flex-wrap: wrap;
+  }
+  .geneid .gi-title {
+    gap: 6px;
+  }
+  .geneid .gi-export {
+    padding-inline: 9px;
+  }
+}
+@container gi-results (max-width:640px) {
+  .geneid .gi-gridrow {
+    grid-template-columns: 28px minmax(0, 1.08fr) minmax(59px, 0.8fr) minmax(0, 1.18fr) minmax(0, 1fr) 15px;
+    gap: 6px;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .geneid .gi-identity dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .geneid .gi-match small {
+    font-size: 11px;
+  }
+  .geneid .gi-chip {
+    padding: 4px 5px;
+    font-size: 11.5px;
+  }
+}
+@container gi-results (max-width:470px) {
+  .geneid .gi-detail {
+    padding: 5px 6px 10px;
+  }
+  .geneid .gi-identity {
+    padding: 10px;
+  }
+  .geneid .gi-identity dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .geneid .gi-gridrow {
+    grid-template-columns: minmax(0, 1fr) minmax(55px, 0.75fr) minmax(0, 1.2fr) 15px;
+    padding-inline: 6px;
+  }
+  .geneid .gi-gridrow > :is(:first-child, :nth-child(5)) {
+    display: none;
+  }
+  .geneid .gi-find {
+    width: 68%;
+    padding: 0 6px;
+  }
+  .geneid .gi-find input {
+    font-size: 12px;
+  }
+  .geneid .gi-inputvalue {
+    font-size: 12px;
+  }
+}
+@container gi-results (max-width:310px) {
+  .geneid .gi-gridrow {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+  .geneid .gi-identity dl {
+    grid-template-columns: 1fr;
+  }
+  .geneid .gi-identity header a {
+    margin: 0;
+  }
+}
+
+@container gi (max-width:615px) {
+  .geneid .gi-safe {
+    display: none;
+  }
+}
+@container gi-results (max-width:640px) {
+  .geneid .gi-viz {
+    grid-template-columns: 100%;
+    gap: 13px;
+    padding: 13px 16px;
+  }
+  .geneid .gi-ring {
+    flex-basis: clamp(100px, 28cqw, 135px);
+  }
+  .geneid .gi-breakdown {
+    gap: clamp(4px, 3.6cqw, 32px);
+    justify-content: space-around;
+  }
+  .geneid .gi-slices {
+    max-width: 300px;
+  }
+  .geneid .gi-links {
+    border-left: none;
+    padding: 13px 0 0;
+    border-top: 1px solid #dce9fc;
+  }
+  .geneid .gi-links button {
+    min-height: 28px;
+  }
+  .geneid .gi-profile dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .geneid .gi-switches button {
+    padding: 5px 10px;
+  }
+  .geneid .gi-modes button {
+    padding: 6px 8px;
+  }
+}
+@container gi-results (max-width:460px) {
+  .geneid .gi-find {
+    width: 100%;
+    padding-inline: 9px;
+  }
+  .geneid .gi-map-control {
+    padding: 8px;
+    gap: 5px;
+  }
+  .geneid .gi-map-control > span {
+    margin-left: auto;
+  }
+  .geneid .gi-map-control > select {
+    padding: 0 5px;
+    font-size: 12px;
+  }
+  .geneid .gi-map-control > button {
+    width: 30px;
+  }
+  .geneid .gi-profile {
+    padding: 12px;
+  }
+  .geneid .gi-profile header a {
+    margin: 0;
+  }
+  .geneid .gi-filter-status span:nth-child(2) {
+    display: none;
+  }
+  .geneid .gi-map {
+    min-width: 530px;
+  }
+  .geneid .gi-viz {
+    padding: 11px 9px;
+  }
+  .geneid .gi-switches {
+    gap: 4px;
+  }
+  .geneid .gi-switches button {
+    font-size: 11.5px;
+    padding: 5px 8px;
+  }
+  .geneid .gi-slices button {
+    gap: 6px;
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+  .geneid .gi-slices small {
+    font-size: 11px;
+  }
+  .geneid .gi-slices b {
+    font-size: 13px;
+  }
+  .geneid .gi-ring {
+    flex: 0 1 125px;
+  }
+}
+@container gi-results (max-width:325px) {
+  .geneid .gi-slices button {
+    gap: 4px;
+    padding-inline: 3px;
+    grid-template-columns: 8px 1fr auto 39px;
+    min-height: 27px;
+  }
+  .geneid .gi-slices i {
+    height: 7px;
+    width: 7px;
+  }
+  .geneid .gi-slices small {
+    font-size: 10.5px;
+  }
+  .geneid .gi-breakdown {
+    gap: 2px;
+  }
+  .geneid .gi-switches button {
+    padding: 4px 6px;
+  }
+  .geneid .gi-profile dl {
+    grid-template-columns: 1fr;
+  }
+  .geneid .gi-links > div {
+    margin-inline: 5px;
+  }
+  .geneid .gi-links > div span {
+    font-size: 11px;
+  }
+  .geneid .gi-modes button {
+    font-size: 12px;
+  }
+  .geneid .gi-modes {
+    gap: 2px;
+  }
+}
+
+.geneid .gi-map g[role='button']:focus {
+  outline: 0;
+}
+.geneid .gi-map g[role='button']:focus-visible > rect:first-of-type {
+  stroke: #1d54a9;
+  stroke-dasharray: 5 3;
+  stroke-width: 2.5;
+}
+.geneid .gi-narrow-map {
+  display: none;
+}
+@container gi-results (max-width:510px) {
+  .geneid .gi-map-scroll:not(.gi-zoom) {
+    display: none;
+  }
+  .geneid .gi-narrow-map {
+    display: flex;
+    flex-direction: column;
+    background: var(--gi-faint);
+    border: 1px solid var(--gi-line);
+    border-radius: 12px;
+    padding: 14px 13px;
+    font-size: 12px;
+    color: var(--gi-sub);
+    overflow-wrap: anywhere;
+  }
+  .geneid .gi-narrow-map strong {
+    font-size: 16px;
+    color: var(--gi-text);
+  }
+  .geneid .gi-narrow-map small {
+    font-size: 11.5px;
+  }
+  .geneid .gi-branch,
+  .geneid .gi-twigs {
+    margin-left: 6px;
+    padding: 10px 0 0 13px;
+    border-left: 2px solid #c0d9fc;
+    position: relative;
+  }
+  .geneid .gi-twigs {
+    border-color: #dad4f8;
+  }
+  .geneid .gi-branch button {
+    width: 100%;
+    background: white;
+    border: 1px solid #c9defe;
+    flex-wrap: wrap;
+    gap: 2px 9px;
+    text-align: left;
+    padding: 9px 11px;
+    justify-content: space-between;
+    margin-top: 5px;
+    position: relative;
+    min-width: 0;
+  }
+  .geneid .gi-branch button:before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 2px;
+    top: 50%;
+    left: -15px;
+    background: #c0d9fc;
+  }
+  .geneid .gi-twigs button:before {
+    background: #dad4f8;
+  }
+  .geneid .gi-branch button[aria-pressed='true'] {
+    background: var(--gi-soft);
+    border-color: #79a9f5;
+  }
+  .geneid .gi-twigs button[aria-pressed='true'] {
+    background: #f0efff;
+    border-color: #a7a3f6;
+  }
+  .geneid .gi-branch b {
+    color: #1f5399;
+    font-size: 14px;
+  }
+  .geneid .gi-twigs b {
+    color: #564fc0;
+  }
+  .geneid .gi-branch button small {
+    width: 100%;
+    font-weight: 450;
+    padding-top: 3px;
+  }
+}
+@media (min-height: 880px) {
+  @container gi (min-width:801px) {
+    .geneid .gi-aside:not(:has(.gi-error, .gi-notice)) {
+      position: sticky;
+      top: 16px;
+    }
+  }
+}
+
+.geneid .gi-save-all,
+.geneid .gi-popover footer,
+.geneid .gi-popover footer > a,
+.geneid .gi-copy-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.geneid .gi-save-all {
+  margin-left: auto;
+}
+.geneid .gi-file-options.gi-filled {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: -5px;
+}
+.geneid .gi-filled .gi-link {
+  font-size: 12px;
+  gap: 4px;
+}
+.geneid .gi-file.gi-file-loaded {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 11px;
+  min-height: 72px;
+  padding: 11px 16px;
+  text-align: left;
+}
+.geneid .gi-file-loaded svg {
+  grid-row: span 2;
+}
+.geneid .gi-file-loaded b {
+  align-self: end;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.geneid .gi-file-loaded span {
+  align-self: start;
+}
+.geneid .gi-column-hint {
+  font-size: 12px;
+  line-height: 1.55;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: var(--gi-gold);
+  color: var(--gi-orange);
+}
+
+.geneid .gi-popover {
+  width: min(640px, 93vw);
+  margin: auto;
+  box-shadow: 0 25px 80px #1a4d8642;
+}
+.geneid .gi-popover > section {
+  padding: 16px clamp(12px, 2.4vw, 24px) 21px;
+}
+.geneid dialog.gi-popover > section > header {
+  margin: 0 0 9px;
+  justify-content: space-between;
+  width: 100%;
+}
+.geneid dialog.gi-popover > section > footer > a {
+  margin: 0;
+}
+.geneid .gi-popover p {
+  font-size: 13px;
+  color: var(--gi-sub);
+  margin: 9px 0;
+  line-height: 1.7;
+}
+.geneid .gi-popover footer {
+  justify-content: space-between;
+  color: var(--gi-sub);
+  margin-top: 13px;
+}
+.geneid .gi-popover footer a {
+  font-size: 13.5px;
+  gap: 4px;
+}
+.geneid .gi-popover footer small {
+  font-size: 12.5px;
+}
+.geneid .gi-badge {
+  border: 1px solid var(--gi-line);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 7px 20px #173f7d0a;
+}
+.geneid .gi-badge svg {
+  width: 100%;
+  height: auto;
+}
+.geneid .gi-popover .gi-chart-save button {
+  font-size: 13px;
+  padding: 7px 12px;
+  background: #edf5ff;
+  color: var(--gi-main);
+}
+.geneid .gi-popover .gi-chart-save button:hover {
+  background: #d9eaff;
+}
+.geneid .gi-copy-options {
+  margin-top: 14px;
+  justify-content: space-between;
+  align-items: end;
+}
+.geneid .gi-copy-options .gi-field {
+  flex: 1;
+  min-width: min(100%, 170px);
+}
+.geneid .gi-copy-options label:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.geneid .gi-copy-options input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gi-main);
+  appearance: auto;
+  cursor: pointer;
+}
+.geneid .gi-paste-action {
+  border: 1px solid #cddff8;
+  background: linear-gradient(#f9fcff, #f0f7ff);
+  color: var(--gi-main);
+  font-size: 13px;
+  padding: 10px 8px;
+  width: 100%;
+}
+.geneid .gi-paste-action:hover {
+  background: var(--gi-soft);
+  border-color: #a4c5fa;
+}
+.geneid .gi-paste-detected {
+  display: grid;
+  gap: 8px;
+  color: var(--gi-sub);
+  font-size: 12.5px;
+}
+.geneid .gi-grid-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.geneid .gi-grid-actions .gi-toggle {
+  flex: 1 1 193px;
+  min-width: 0;
+  max-width: 100%;
+}
+.geneid .gi-grid-actions .gi-toggle button {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.geneid .gi-grid-actions .gi-link {
+  font-size: 12.5px;
+}
+.geneid .gi-popover textarea.gi-grid-text {
+  display: block;
+  min-height: 94px;
+  height: min(24vh, 180px);
+  white-space: pre;
+  tab-size: 14;
+  overflow: auto;
+  resize: vertical;
+}
+.geneid .gi-grid-hint {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  margin-top: 12px;
+  color: var(--gi-blue);
+  background: var(--gi-faint);
+  border: 1px solid var(--gi-line);
+  border-radius: 11px;
+  font-size: 13px;
+}
+.geneid .gi-grid-hint svg {
+  margin-top: 1px;
+}
+.geneid .gi-grid-hint span {
+  min-width: 0;
+}
+.geneid .gi-grid-hint b {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--gi-text);
+  margin-top: 4px;
+}
+.geneid .gi-grid-warning {
+  color: var(--gi-orange);
+  background: var(--gi-gold);
+  border-color: transparent;
+}
+.geneid .gi-copy-count {
+  color: var(--gi-sub);
+  margin: 15px 0 8px;
+  font-size: 13px;
+}
+.geneid .gi-popover textarea {
+  background: var(--gi-faint);
+  border: 1px solid var(--gi-line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  width: 100%;
+  height: min(27vh, 190px);
+  resize: vertical;
+  font: 14px/1.55 var(--gi-mono);
+}
+.geneid .gi-copy {
+  background: var(--gi-main);
+  padding: 10px 16px;
+  color: white;
+  font-weight: 610;
+  font-size: 13px;
+}
+.geneid .gi-copy:enabled:hover {
+  background: var(--gi-hover);
+}
+.geneid .gi-results > header {
+  flex-wrap: wrap;
+}
+@container gi-results (max-width:370px) {
+  .geneid .gi-save-all {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@container gi (min-width:540px) and (max-width:800px) {
+  .geneid .gi-source > .gi-removefile {
+    grid-column: 1/-1;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geneid * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
